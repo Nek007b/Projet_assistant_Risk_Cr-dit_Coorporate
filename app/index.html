@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant Scoring Crédit — Direction des Risques Corporate</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-sg">
+          <div class="logo-sg-red"></div>
+          <div class="logo-sg-black"><span class="logo-sg-s">S</span></div>
+        </div>
+        <span class="logo-text">Scoring Crédit Corporate</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Prêt</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corps principal -->
+  <main class="main">
+
+    <!-- Titre -->
+    <section class="hero">
+      <p class="hero-eyebrow">Direction des Risques Corporate</p>
+      <h1 class="hero-title">Analyse et scoring<br/>crédit corporate<br/><em>automatisés</em></h1>
+      <p class="hero-sub">
+        Déposez le dossier de demande de crédit d'une entreprise —
+        l'IA analyse le profil financier, calcule le score sur 100 points
+        et génère le rapport Word complet en quelques minutes.
+      </p>
+    </section>
+
+    <!-- Barème rapide -->
+    <section class="bareme">
+      <div class="bareme-item bareme-vert">
+        <span class="bareme-score">80 – 100</span>
+        <span class="bareme-label">Favorable</span>
+      </div>
+      <div class="bareme-item bareme-orange">
+        <span class="bareme-score">60 – 79</span>
+        <span class="bareme-label">Fav. sous conditions</span>
+      </div>
+      <div class="bareme-item bareme-amber">
+        <span class="bareme-score">40 – 59</span>
+        <span class="bareme-label">À surveiller</span>
+      </div>
+      <div class="bareme-item bareme-rouge">
+        <span class="bareme-score">0 – 39</span>
+        <span class="bareme-label">Défavorable</span>
+      </div>
+    </section>
+
+    <!-- Zone de dépôt -->
+    <section class="upload-section">
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.doc" hidden />
+
+        <div class="drop-idle" id="dropIdle">
+          <div class="drop-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-title">Déposer le dossier de crédit ici</p>
+          <p class="drop-sub">ou</p>
+          <button class="btn-browse" onclick="document.getElementById('fileInput').click()">
+            Parcourir les fichiers
+          </button>
+          <p class="drop-hint">PDF · DOCX · DOC — 50 Mo maximum</p>
+        </div>
+
+        <div class="drop-ready" id="dropReady" style="display:none">
+          <div class="file-preview">
+            <div class="file-preview-icon" id="fileIcon">PDF</div>
+            <div class="file-preview-info">
+              <p class="file-name" id="fileName">—</p>
+              <p class="file-meta" id="fileMeta">—</p>
+            </div>
+            <button class="btn-remove" id="btnRemove" title="Supprimer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-analyze" id="btnAnalyze" disabled>
+        <span class="btn-analyze-text">Analyser et générer le rapport de scoring</span>
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- Progression -->
+    <section class="progress-section" id="progressSection" style="display:none">
+      <div class="progress-card">
+        <div class="progress-header">
+          <div class="progress-spinner"></div>
+          <p class="progress-label" id="progressLabel">Lecture du dossier...</p>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-steps">
+          <span class="step" id="step1">📖 Lecture</span>
+          <span class="step" id="step2">🤖 Analyse IA</span>
+          <span class="step" id="step3">📊 Calcul score</span>
+          <span class="step" id="step4">✅ Rapport prêt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Résultat -->
+    <section class="result-section" id="resultSection" style="display:none">
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="result-info">
+          <p class="result-title">Rapport de scoring généré !</p>
+          <p class="result-sub" id="resultFileName">—</p>
+        </div>
+        <a class="btn-download" id="btnDownload" href="#" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Télécharger
+        </a>
+      </div>
+      <button class="btn-new" id="btnNew">Analyser un nouveau dossier</button>
+    </section>
+
+    <!-- Erreur -->
+    <div class="error-banner" id="errorBanner" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="errorMessage">Une erreur est survenue.</span>
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <p>Direction des Risques Corporate · Société Générale · Assistant IA interne · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

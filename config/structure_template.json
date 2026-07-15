@@ -1,0 +1,105 @@
+{
+  "document": {
+    "titre": "Rapport d'Analyse et de Scoring Crédit Corporate",
+    "langue": "français",
+    "description": "Rapport d'analyse crédit généré automatiquement par l'Assistant IA — Direction des Risques Corporate"
+  },
+
+  "scoring": {
+    "dimensions": [
+      {
+        "id": "ratios_financiers",
+        "label": "Ratios financiers",
+        "poids": 40,
+        "indicateurs": ["levier", "dscr", "gearing", "bfr", "marge_ebitda", "roe", "liquidite"]
+      },
+      {
+        "id": "qualite_garanties",
+        "label": "Qualité des garanties",
+        "poids": 25,
+        "indicateurs": ["type_surete", "taux_couverture", "rang_garantie", "caution_institutionnelle"]
+      },
+      {
+        "id": "profil_qualitatif",
+        "label": "Profil qualitatif",
+        "poids": 20,
+        "indicateurs": ["secteur", "anciennete", "gouvernance", "concentration_client", "management"]
+      },
+      {
+        "id": "tendance_financiere",
+        "label": "Tendance financière",
+        "poids": 15,
+        "indicateurs": ["evolution_ca", "evolution_ebitda", "evolution_ratios", "projections"]
+      }
+    ],
+    "bareme_decision": [
+      {"min": 80, "max": 100, "decision": "FAVORABLE",                 "couleur": "vert"},
+      {"min": 60, "max": 79,  "decision": "FAVORABLE SOUS CONDITIONS", "couleur": "orange"},
+      {"min": 40, "max": 59,  "decision": "À SURVEILLER",              "couleur": "amber"},
+      {"min": 0,  "max": 39,  "decision": "DÉFAVORABLE",               "couleur": "rouge"}
+    ]
+  },
+
+  "sections": [
+    {
+      "id": "page_garde",
+      "ordre": 1,
+      "titre_section": "Page de garde",
+      "inclure_dans_word": true,
+      "contenu_fixe": false,
+      "description": "En-tête banque et identification complète du dossier",
+      "prompt_instruction": "Extrais les informations d'identification du dossier : raison sociale, forme juridique, secteur d'activité, date de création, dirigeant, effectif, référence dossier, date de dépôt, agence référente, montant sollicité, type de crédit, durée, taux d'intérêt, objet du prêt. Réponds UNIQUEMENT en JSON avec ces clés exactes : {\"raison_sociale\": \"\", \"forme_juridique\": \"\", \"secteur\": \"\", \"date_creation\": \"\", \"dirigeant\": \"\", \"effectif\": \"\", \"ref_dossier\": \"\", \"date_depot\": \"\", \"agence\": \"\", \"montant\": \"\", \"type_credit\": \"\", \"duree\": \"\", \"taux\": \"\", \"objet\": \"\"}"
+    },
+    {
+      "id": "synthese_score",
+      "ordre": 2,
+      "titre_section": "Synthèse Exécutive et Score Global",
+      "inclure_dans_word": true,
+      "contenu_fixe": false,
+      "description": "Score global sur 100, tableau des 4 dimensions et résumé activité",
+      "prompt_instruction": "À partir du dossier, évalue le score de chaque dimension sur 100 points en te basant sur les données financières et qualitatives. Réponds UNIQUEMENT en JSON : {\"score_ratios_financiers\": 0, \"score_qualite_garanties\": 0, \"score_profil_qualitatif\": 0, \"score_tendance_financiere\": 0, \"resume_activite\": \"texte de 3-4 phrases sur l'activité, le positionnement et les points clés de l'entreprise\"}. Les scores sont sur 100 (pas sur les points pondérés). Sois précis et factuel."
+    },
+    {
+      "id": "analyse_financiere",
+      "ordre": 3,
+      "titre_section": "Analyse Financière Détaillée",
+      "inclure_dans_word": true,
+      "contenu_fixe": false,
+      "description": "Compte de résultat, bilan, ratios et flux de trésorerie sur 3 exercices",
+      "prompt_instruction": "Extrais toutes les données financières du document sur 3 exercices. Réponds UNIQUEMENT en JSON : {\"compte_resultat\": [{\"indicateur\": \"\", \"2023\": \"\", \"2024\": \"\", \"2025\": \"\"}], \"bilan_actif\": [{\"poste\": \"\", \"2023\": \"\", \"2024\": \"\", \"2025\": \"\"}], \"bilan_passif\": [{\"poste\": \"\", \"2023\": \"\", \"2024\": \"\", \"2025\": \"\"}], \"ratios\": [{\"ratio\": \"\", \"formule\": \"\", \"2023\": \"\", \"2024\": \"\", \"2025\": \"\", \"seuil_alerte\": \"\", \"statut_2025\": \"OK ou ALERTE\"}], \"flux_tresorerie\": [{\"flux\": \"\", \"2023\": \"\", \"2024\": \"\", \"2025\": \"\"}]}. Inclus tous les chiffres présents dans le document."
+    },
+    {
+      "id": "analyse_qualitative",
+      "ordre": 4,
+      "titre_section": "Analyse Qualitative et Garanties",
+      "inclure_dans_word": true,
+      "contenu_fixe": false,
+      "description": "Risques qualitatifs, garanties et projections financières",
+      "prompt_instruction": "Extrais les données qualitatives et les garanties du document. Réponds UNIQUEMENT en JSON : {\"risques_qualitatifs\": [{\"facteur\": \"\", \"appreciation\": \"FAIBLE/MOYEN/FORT\", \"commentaire\": \"\"}], \"garanties\": [{\"type\": \"\", \"description\": \"\", \"valeur\": \"\"}], \"projections\": [{\"indicateur\": \"\", \"annee_1\": \"\", \"annee_2\": \"\", \"annee_3\": \"\", \"hypothese\": \"\"}], \"actionnariat\": [{\"actionnaire\": \"\", \"part\": \"\", \"nature\": \"\"}]}. Sois exhaustif."
+    },
+    {
+      "id": "decision_finale",
+      "ordre": 5,
+      "titre_section": "Justification du Score et Décision Finale",
+      "inclure_dans_word": true,
+      "contenu_fixe": false,
+      "description": "Justification du score, points de vigilance, recommandations et décision",
+      "prompt_instruction": "Rédige la justification complète du score crédit. Réponds UNIQUEMENT en JSON : {\"justification_score\": \"paragraphe de 4-5 phrases expliquant pourquoi ce score a été attribué en s'appuyant sur les données financières\", \"points_forts\": [\"point fort 1\", \"point fort 2\", \"point fort 3\"], \"points_vigilance\": [\"point de vigilance 1 (le plus critique)\", \"point de vigilance 2\", \"point de vigilance 3\"], \"recommandations\": [\"recommandation 1\", \"recommandation 2\", \"recommandation 3\"], \"conditions_credit\": \"si favorable sous conditions : liste les conditions à imposer, sinon écrire Aucune condition particulière\"}"
+    }
+  ],
+
+  "mise_en_forme_word": {
+    "police": "Calibri",
+    "taille_corps": 10,
+    "taille_titre1": 16,
+    "taille_titre2": 12,
+    "couleur_rouge_sg": "E50A30",
+    "couleur_noir_sg": "1A1A1A",
+    "couleur_vert": "0F6E56",
+    "couleur_orange": "D97706",
+    "couleur_amber": "854F0B",
+    "couleur_texte": "333333",
+    "marges_cm": 2.0,
+    "inclure_numerotation_pages": true
+  }
+}

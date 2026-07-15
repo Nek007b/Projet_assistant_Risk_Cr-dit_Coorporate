@@ -1,0 +1,16 @@
+# ── Serveur web ──────────────────────────────────────────
+flask==3.0.3
+flask-cors==4.0.1
+
+# ── Extraction de texte ──────────────────────────────────
+PyMuPDF==1.24.5          # lecture PDF
+python-docx==1.1.2       # lecture et génération Word
+
+# ── API Cohere ───────────────────────────────────────────
+cohere==5.5.8
+
+# ── Variables d'environnement ────────────────────────────
+python-dotenv==1.0.1
+
+# ── Utilitaires ──────────────────────────────────────────
+werkzeug==3.0.3          # gestion des fichiers uploadés
